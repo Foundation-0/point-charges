@@ -1,0 +1,42 @@
+name: verify-juno-riesz
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-juno-riesz:
+    name: Juno PJ4 Riesz equilibria & pure-Q R5 suite (3 isolated modes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Run R5 test suite & verifier in 3 isolated modes
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          STUDY="studies/jupiter-polar-vortex-riesz-equilibria"
+          python3 -I -B "${STUDY}/test_juno_polar_vortex_riesz_r5.py"
+          python3 -I -O -B "${STUDY}/test_juno_polar_vortex_riesz_r5.py"
+          python3 -I -B -W error "${STUDY}/test_juno_polar_vortex_riesz_r5.py"
+          python3 -I -B "${STUDY}/verify_juno_riesz.py" --standalone > /tmp/jr1.json
+          python3 -I -O -B "${STUDY}/verify_juno_riesz.py" --standalone > /tmp/jr2.json
+          python3 -I -B -W error "${STUDY}/verify_juno_riesz.py" --standalone > /tmp/jr3.json
+          sha256sum /tmp/jr1.json /tmp/jr2.json /tmp/jr3.json
+          test "$(sha256sum < /tmp/jr1.json)" = "$(sha256sum < /tmp/jr2.json)"
+          test "$(sha256sum < /tmp/jr1.json)" = "$(sha256sum < /tmp/jr3.json)"
+          cmp -s /tmp/jr1.json "${STUDY}/juno_polar_vortex_riesz_certificate.json"
+          python3 -I -B "${STUDY}/verify_juno_riesz.py" --check "${STUDY}/juno_polar_vortex_riesz_certificate.json"
