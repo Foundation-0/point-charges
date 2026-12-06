@@ -1,0 +1,147 @@
+{
+  "payload": {
+    "all_verified": true,
+    "configurations": {
+      "n2-analytic-control": {
+        "exact_q_384bit": {
+          "exceeds_maxwell": false,
+          "m2_minus_m1": 1,
+          "max_rho_q": "93942133343225422449618597039383127889284072471081622804191765547472561740675361315865247871565733715761279481/9850501549098619803069760025035903451269934817616361666987073351061430442874302652853566563721228910201656997576704",
+          "maxwell_bound": 1,
+          "morse_counts": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "morse_matches_n_minus_1": true,
+          "n_certified": 1,
+          "n_charges": 2,
+          "pairs_disjoint_checked": 0,
+          "prec_bits": 384,
+          "site_avoidance_checked": 2,
+          "verified": true
+        },
+        "mpmath_iv": {
+          "boxes_passed": 1,
+          "boxes_total": 1,
+          "engine": "mpmath.iv (dps=120)",
+          "morse_counts": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "verified": true
+        }
+      },
+      "n6-abk-milnor8-flat": {
+        "exact_q_384bit": {
+          "exceeds_maxwell": true,
+          "m2_minus_m1": 5,
+          "max_rho_q": "177216359257263349139913245295676922551141949175451416569168041443262388569073613953526367518829317112216715/39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816",
+          "maxwell_bound": 25,
+          "morse_counts": [
+            0,
+            13,
+            18,
+            0
+          ],
+          "morse_matches_n_minus_1": true,
+          "n_certified": 31,
+          "n_charges": 6,
+          "pairs_disjoint_checked": 465,
+          "prec_bits": 384,
+          "site_avoidance_checked": 186,
+          "verified": true
+        },
+        "mpmath_iv": {
+          "boxes_passed": 31,
+          "boxes_total": 31,
+          "engine": "mpmath.iv (dps=120)",
+          "morse_counts": [
+            0,
+            13,
+            18,
+            0
+          ],
+          "verified": true
+        }
+      },
+      "n7-abk-second-pair": {
+        "exact_q_384bit": {
+          "exceeds_maxwell": true,
+          "m2_minus_m1": 6,
+          "max_rho_q": "1279892957548370531354877608388499737115910544288404023398796428190503868538283892393870771432853399827291871/19701003098197239606139520050071806902539869635232723333974146702122860885748605305707133127442457820403313995153408",
+          "maxwell_bound": 36,
+          "morse_counts": [
+            0,
+            19,
+            25,
+            0
+          ],
+          "morse_matches_n_minus_1": true,
+          "n_certified": 44,
+          "n_charges": 7,
+          "pairs_disjoint_checked": 946,
+          "prec_bits": 384,
+          "site_avoidance_checked": 308,
+          "verified": true
+        },
+        "mpmath_iv": {
+          "boxes_passed": 44,
+          "boxes_total": 44,
+          "engine": "mpmath.iv (dps=120)",
+          "morse_counts": [
+            0,
+            19,
+            25,
+            0
+          ],
+          "verified": true
+        }
+      },
+      "n8-abk-milnor8-flat": {
+        "exact_q_384bit": {
+          "exceeds_maxwell": true,
+          "m2_minus_m1": 7,
+          "max_rho_q": "68788248842978515058824445688271182694790175196748569439846895202885359971927605279749317932042228118543/9850501549098619803069760025035903451269934817616361666987073351061430442874302652853566563721228910201656997576704",
+          "maxwell_bound": 49,
+          "morse_counts": [
+            0,
+            22,
+            29,
+            0
+          ],
+          "morse_matches_n_minus_1": true,
+          "n_certified": 51,
+          "n_charges": 8,
+          "pairs_disjoint_checked": 1275,
+          "prec_bits": 384,
+          "site_avoidance_checked": 408,
+          "verified": true
+        },
+        "mpmath_iv": {
+          "boxes_passed": 51,
+          "boxes_total": 51,
+          "engine": "mpmath.iv (dps=120)",
+          "morse_counts": [
+            0,
+            22,
+            29,
+            0
+          ],
+          "verified": true
+        }
+      }
+    },
+    "engines": [
+      "exact_q_384bit",
+      "mpmath_iv"
+    ],
+    "schema": "point_charges.independent_schur_krawczyk_audit.v1",
+    "source_certificate_sha256": "e3042b534a6fb4ed94bf491857e3005a10b9d011af542b6710ca5ba5835d4689",
+    "total_equilibria_certified": 127
+  },
+  "receipt_sha256": "35fc7877307d415679a65151845f7606a5d47584f14c5135cb205b5e76e023fe"
+}

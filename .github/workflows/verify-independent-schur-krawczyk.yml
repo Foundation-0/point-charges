@@ -1,0 +1,37 @@
+name: verify-independent-schur-krawczyk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/independent-schur-krawczyk-audit/**"
+      - ".github/workflows/verify-independent-schur-krawczyk.yml"
+  pull_request:
+    paths:
+      - "studies/independent-schur-krawczyk-audit/**"
+      - ".github/workflows/verify-independent-schur-krawczyk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  independent-n8-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Exact-Q 384-bit 3x -I parity and tamper tests
+        run: |
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags studies/independent-schur-krawczyk-audit/verify_point_charges_independent.py
+            python3 $flags studies/independent-schur-krawczyk-audit/test_independent_audit.py
+          done
+      - name: External python-flint Arb 384-bit cross-check on all 127 equilibria (incl. n=8 51>49)
+        run: |
+          python3 -I -B studies/independent-schur-krawczyk-audit/verify_point_charges_independent.py --with-flint
