@@ -1,0 +1,12 @@
+name = "charge_insertion_thomson_stability"
+version = "0.1.0"
+defaultTargets = ["ChargeInsertionThomsonStability", "VerifyAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "ChargeInsertionThomsonStability"
+
+[[lean_lib]]
+name = "VerifyAxioms"
