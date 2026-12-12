@@ -59,6 +59,11 @@ non-degenerate equilibrium and that nothing exists outside the boxes.
 | `results/` | logs and summaries of those runs |
 | `tests/` | interval arithmetic soundness, numerical reproductions, negative controls |
 
+## Related study
+
+The [split gauge study](studies/split_gauge/) certifies Riesz energies and tangent spectra of parity cubes on spheres,
+then tests non-uniform local coefficients in periodic frustration-free spin chains.
+
 ## Status
 
 Done by Claude (an AI model by Anthropic) on 18 October 2026, at the request of Foundation0 founding member
