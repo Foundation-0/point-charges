@@ -1,4 +1,4 @@
-# Four charges: where can more than 11 balance points come from?
+# Degenerate balance points of four and more charges: where can new records come from?
 
 13 December 2026. Written by an AI agent (Claude Code) working for the organisation owner, who signs for it. No person has reviewed this yet. Lane: Record. Status: search evidence, in progress. Nothing here is a proof.
 
@@ -58,15 +58,44 @@ Along the soft direction the potential behaves like t^(k+1); call k the order. S
 
 At order-5 points the configuration has two other balance points, so 7 in all after splitting [F: 118 of 119 cases; one case shows four others]. Nothing near 13.
 
-### 4. With mixed signs the order goes higher
+### 4. With mixed signs the order goes higher, but only far from the charges
 
-One of 80 starts with signs + + + - reached order 7 at ordinary charge ratios (0.43, 0.26, 0.26, -1) [F: `results/sg_31.json.gz`]. The configuration is mirror-symmetric, which makes every even coefficient vanish. `sym.py` searches that symmetric family directly. This part is in progress.
+One of 80 starts with signs + + + - reached order 7 at ordinary charge ratios (0.43, 0.26, 0.26, -1) [F: `results/sg_31.json.gz`]. The configuration is mirror-symmetric, which makes every even coefficient vanish. `sym.py` and `sym_climb.py` search that symmetric family directly: 2 of 200 starts reach order 7, none reaches order 9 [F: `results/symc0.json.gz`]. Walking along the order-7 family toward order 9 drives the point away from the charges (to more than 14 times their separation) while the total charge tends to zero; the order-9 equations were not solved (residual 2e-3) [F, from a scratch run not stored here]. An order-7 point of this kind gives 9 balance points in all, so nothing above 11.
+
+### 5. Five charges: a point flat to third order exists only with mixed signs (in this search)
+
+If the potential is flat to third order at a point, that point counts 27 times, against the five-charge record of 24 [P: Arathoon, Ball, Kvalheim]. `design5.py` solves for such points.
+
+| signs | starts | solutions | best residual when none |
+|---|---|---|---|
+| + + + + + | 120 | 0 | 0.26 |
+| + + + + - | 120 | 4 | |
+| + + + - - | 120 | 3 | |
+
+[F: `results/five_charge_order4.txt`; the seven solutions were re-checked to 1e-14 with a second moment routine.] Each of the seven configurations has exactly one other balance point [F]. To beat 24, at least 25 of the 27 would have to become real after a perturbation. A crude search over the 15 lower-order terms (`realcount.py`, 6 restarts of 300 steps on the first + + + - - solution) reached only 13 [F, from a scratch run]. That search is weak and does not bound the true maximum.
+
+### 6. Seven or eight positive charges: no fifth-order design in the symmetric layouts tried
+
+Kintali's nine-charge record of 68 uses three triangles arranged so that the potential is flat to fourth order at a point. Counting parameters, two rings plus axial charges could do the same with seven or eight charges, which would beat the records of 44 and 51. `symdesign.py` tried eight layouts (two triangles with one or two axial charges, a pentagon with one or two, two squares, a square with two), 150 starts each: no positive solution [F: `results/symdesign.txt`]. The same solver finds the nine-charge three-triangle designs in 87 of 150 starts, so the solver itself works. In that file a best residual of 1e+09 means no start ended at a configuration with distinct, comparable charges at all. An earlier version of the moment routine was wrong at order 4 (it failed on the icosahedron); the results here are from the corrected routine.
+
+## Where the open ground is now
+
+[P] Kintali's later papers (dated 10 August 2026, shivakintali.github.io) change the picture for large n:
+
+- real charges of both signs: at least (1/48 - o(1)) n³ balance points, and more than (n-1)² **for n = 41 and every n ≥ 43**;
+- real charges: at least n²/4 - n + 1 when n is a multiple of 4;
+- positive charges: only order n^(3/2), which is below (n-1)² for large n.
+
+Together with the positive examples for n = 4 to 10, Maxwell's bound for real charges is known to fail for n = 4 to 10, 41 and n ≥ 43. **It is not known to fail for n = 11 to 40 or n = 42** (the cubic paper says so for 42). For positive charges nothing is known beyond n = 10. Two web searches on 13 December 2026 found no later work on this gap. Issue 5 of this repository predates all of this.
+
+[I] A single flat point of high order cannot close the whole gap. With n charges the order d is limited by d² - 1 ≤ 4n - 5, and the point then counts (d-1)³ times. That exceeds (n-1)² only for n = 11, 12, 14, 15, 17, 18, 19, 22, 23, 26, 27, 32 and 37, and only if almost all of those become real (Kintali reaches 52 of 64 and 83 of 125). The other values need several scales, as in the cubic paper, or balance points away from the flat point.
 
 ## What this does and does not show
 
 - [I] For positive charges, every local mechanism examined tops out at 11. That supports the guess that 11 is the maximum for four positive charges. It does not prove it: 13 could still arise with no degenerate point nearby, and all counts here are numerical.
 - The "others" counts use Newton's method from 1,500 to 4,500 random starts per configuration. A missed point lowers a count; it cannot raise one. No interval arithmetic is used in this folder.
 - The order-5 sign rule is an observation on 707 points. No proof is offered.
+- Sections 5 and 6 are searches from random starts. "No solution found" is weak evidence that none exists.
 
 ## Run it
 
@@ -77,6 +106,9 @@ One of 80 starts with signs + + + - reached order 7 at ordinary charge ratios (0
     python3 scan_mixed.py 3 20000 out.json  # about 1 hour
     python3 climb.py 0 120 out.json 2       # soft points of rising order, about 3 minutes
     python3 morin_signed.py 1,1,1,-1 0 80 out.json
+    python3 sym_climb.py 0 200 out.json     # mirror-symmetric family, about 2 minutes
+    python3 design5.py 5 3 120 2 0          # five charges, two negative, flat to third order; about 25 minutes
+    python3 symdesign.py                    # symmetric positive designs, about 10 minutes
     python3 -I summary.py                   # rebuilds results/SUMMARY.txt from results/*.json.gz
 
 Needs numpy and scipy.
@@ -84,4 +116,6 @@ Needs numpy and scipy.
 ## Sources
 
 - S. Kintali, "Maxwell conjecture is false for four point charges", 7 August 2026, shivakintali.github.io/papers/Maxwell4.pdf
+- S. Kintali, "Lower Bounds for the Maxwell Equilibrium Function for Four, Six, Eight, Nine, and Ten Charges", "A cubic lower bound for electrostatic equilibria" and "A Quadratic Lower Bound for Maxwell's Equilibrium Problem", shivakintali.github.io/papers/
+- P. Arathoon, G. Ball, M. Kvalheim, "The Maxwell Conjecture is False", arXiv:2607.27197
 - Pull requests 22, 23 and 35 of this repository.
