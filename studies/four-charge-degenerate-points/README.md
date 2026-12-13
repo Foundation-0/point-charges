@@ -41,7 +41,7 @@ Three positive charges and one negative charge have a three-parameter family of 
     w_1, w_2, w_3 > 1,  w_4 < 0,  w_1 + w_2 + w_3 + w_4 = 3,
     r_i = sqrt(w_i (w_i - 1)) / |w_i|,   q_i = w_i r_i³,   u_i · u_j = r_i r_j.
 
-All four charges lie on one side of the flat point. In 20,000 random members the total charge is always negative, and 19,917 have exactly three other balance points, all of index 2 [F]. The one member showing four has not been re-examined. Two positive and two negative charges have flat points only when the four charges and the point lie in one plane [I, not scanned].
+All four charges lie on one side of the flat point. In 20,000 random members the total charge is always negative, and 19,917 have exactly three other balance points, all of index 2 [F]. The one member that showed four was re-examined and has exactly three; the fourth was a Newton limit beside the flat point. Two positive and two negative charges have flat points only when the four charges and the point lie in one plane [I, not scanned].
 
 ### 3. Points soft in one direction: order at most 5 unless one charge is tiny
 
@@ -60,7 +60,7 @@ At order-5 points the configuration has two other balance points, so 7 in all af
 
 ### 4. With mixed signs the order goes higher, but only far from the charges
 
-One of 80 starts with signs + + + - reached order 7 at ordinary charge ratios (0.43, 0.26, 0.26, -1) [F: `results/sg_31.json.gz`]. The configuration is mirror-symmetric, which makes every even coefficient vanish. `sym.py` and `sym_climb.py` search that symmetric family directly: 2 of 200 starts reach order 7, none reaches order 9 [F: `results/symc0.json.gz`]. Walking along the order-7 family toward order 9 drives the point away from the charges (to more than 14 times their separation) while the total charge tends to zero; the order-9 equations were not solved (residual 2e-3) [F, from a scratch run not stored here]. An order-7 point of this kind gives 9 balance points in all, so nothing above 11.
+One of 80 starts with signs + + + - reached order 7 at ordinary charge ratios (0.43, 0.26, 0.26, -1) [F: `results/sg_31.json.gz`]. The configuration is mirror-symmetric, which makes every even coefficient vanish. `sym.py` and `sym_climb.py` search that symmetric family directly: 2 of 200 starts reach order 7, none reaches order 9 [F: `results/symc0.json.gz`]. Walking along the order-7 family toward order 9 drives the point away from the charges (to more than 14 times their separation) while the total charge tends to zero; the order-9 equations were not solved (residual 2e-3) [F: `extras/sym_push.py`, `extras/push9.py`, `results/extras/sym_push.json`]. An order-7 point of this kind gives 9 balance points in all, so nothing above 11.
 
 ### 5. Five charges: a point flat to third order exists only with mixed signs (in this search)
 
@@ -72,7 +72,7 @@ If the potential is flat to third order at a point, that point counts 27 times, 
 | + + + + - | 120 | 4 | |
 | + + + - - | 120 | 3 | |
 
-[F: `results/five_charge_order4.txt`; the seven solutions were re-checked to 1e-14 with a second moment routine.] Each of the seven configurations has exactly one other balance point [F]. To beat 24, at least 25 of the 27 would have to become real after a perturbation. A crude search over the 15 lower-order terms (`realcount.py`, 6 restarts of 300 steps on the first + + + - - solution) reached only 13 [F, from a scratch run]. That search is weak and does not bound the true maximum.
+[F: `results/five_charge_order4.txt`; the seven solutions were re-checked to 1e-14 with a second moment routine.] Each of the seven configurations has exactly one other balance point [F]. To beat 24, at least 25 of the 27 would have to become real after a perturbation. A crude search over the 15 lower-order terms (`realcount.py`, 6 restarts of 300 steps on the first + + + - - solution) reached only 13 [F: `results/extras/realcount_best_0.json`]. That search is weak and does not bound the true maximum.
 
 ### 6. Seven or eight positive charges: no fifth-order design in the symmetric layouts tried
 
@@ -119,6 +119,8 @@ Together with the positive examples for n = 4 to 10, Maxwell's bound for real ch
     python3 -I summary.py                   # rebuilds results/SUMMARY.txt from results/*.json.gz
 
 Needs numpy and scipy.
+
+`METHODS.md` records the formulations that made these runs cheap, the bugs met, the dead ends with their cost, and the tool that is missing. Read it before extending anything here.
 
 ## Sources
 
