@@ -1,0 +1,8 @@
+C5v order 10 invariant lower-order terms per degree: {1: 1, 2: 1, 3: 1, 4: 1, 5: 2}
+restart 0 best (total, index-1, index-2) (31, 10, 21) recount (31, 10, 21)
+restart 1 best (total, index-1, index-2) (31, 10, 21) recount (31, 10, 21)
+restart 2 best (total, index-1, index-2) (31, 10, 21) recount (31, 10, 21)
+restart 3 best (total, index-1, index-2) (31, 10, 21) recount (31, 10, 21)
+restart 4 best (total, index-1, index-2) (31, 10, 21) recount (31, 10, 21)
+restart 5 best (total, index-1, index-2) (21, 5, 16) recount (21, 5, 16)
+overall (31, 10, 21)

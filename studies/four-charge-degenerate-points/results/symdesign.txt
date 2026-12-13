@@ -1,0 +1,12 @@
+C3v 7: two triangles (aligned) + 1 axial | solutions 0 | best sane residual 1.0e+09
+C3v 7: two triangles (twisted) + 1 axial | solutions 0 | best sane residual 1.0e+09
+C3v 8: two triangles (twisted) + 2 axial | solutions 0 | best sane residual 3.5e-01
+C3v 8: two triangles (aligned) + 2 axial | solutions 0 | best sane residual 1.0e+09
+C5v 7: pentagon + 2 axial | solutions 0 | best sane residual 3.2e-01
+C5v 6: pentagon + 1 axial | solutions 0 | best sane residual 3.2e-01
+C4v 8: two squares (twisted) | solutions 0 | best sane residual 1.2e-01
+C4v 6: square + 2 axial | solutions 0 | best sane residual 3.7e-01
+C3v 9 (control): three triangles, middle one twisted | solutions 87 | best sane residual 2.1e-16
+    q [1.     1.     1.     0.0026 0.0026 0.0026 0.075  0.075  0.075 ] z [-0.8586 -0.8586 -0.8586  0.0699  0.0699  0.0699  0.7118  0.7118  0.7118] rho [2.1589 2.1589 2.1589 0.4581 0.4581 0.4581 0.5967 0.5967 0.5967]
+    q [0.909  0.909  0.909  0.0259 0.0259 0.0259 1.     1.     1.    ] z [-0.8426 -0.8426 -0.8426 -0.0038 -0.0038 -0.0038  0.8508  0.8508  0.8508] rho [1.0161 1.0161 1.0161 0.5545 0.5545 0.5545 1.069  1.069  1.069 ]
+    q [0.1182 0.1182 0.1182 0.0046 0.0046 0.0046 1.     1.     1.    ] z [ 0.7347  0.7347  0.7347  0.0652  0.0652  0.0652 -0.8722 -0.8722 -0.8722] rho [0.6426 0.6426 0.6426 0.4865 0.4865 0.4865 1.8963 1.8963 1.8963]

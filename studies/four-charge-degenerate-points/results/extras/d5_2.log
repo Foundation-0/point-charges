@@ -1,0 +1,14 @@
+design.py:30: RuntimeWarning: overflow encountered in exp
+  q = signs*np.exp(z[3*n:])
+design.py:36: RuntimeWarning: divide by zero encountered in log
+  pen = [np.log(r).mean(), np.log(np.abs(q)).mean()]          # fix the two scales
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: invalid value encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+design.py:25: RuntimeWarning: invalid value encountered in divide
+  out.append(T.ravel()/np.abs(wgt).sum())
+SOL try 34 radii [0.752  0.8471 1.0192 1.0865 1.4176] q [ 0.6724  1.204   2.8334 -0.6832 -0.6381]
+SOL try 41 radii [0.6661 0.6816 0.7488 1.6325 1.8018] q [ 0.3063  0.9207  2.6608 -0.3758 -3.5462]
+SOL try 98 radii [0.4394 0.8739 0.9093 1.2339 2.3209] q [ 1.46449e+01  2.17000e-02  2.47075e+01 -4.40000e-03 -2.88986e+01]
+n 5 order 4 negatives 2 tries 120 solutions 3 best sane residual 2.16e-16
