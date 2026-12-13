@@ -80,7 +80,7 @@ static Matrix sample(Case h, unsigned trial, Int *u) {
 
 static Score evaluate(Case h, unsigned trial) {
     const int d = h.d, n = h.n, k = h.k, q = k > 1 ? k : 2;
-    Int u[D], a[D];
+    Int u[D] = {0}, a[D] = {0};
     Matrix v = sample(h, trial, u);
     Matrix b = k == 1 ? multiply(d, &v, &v) : v;
     Matrix uv = v, s[5] = {0};
