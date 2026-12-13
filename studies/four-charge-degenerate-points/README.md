@@ -78,6 +78,12 @@ If the potential is flat to third order at a point, that point counts 27 times, 
 
 Kintali's nine-charge record of 68 uses three triangles arranged so that the potential is flat to fourth order at a point. Counting parameters, two rings plus axial charges could do the same with seven or eight charges, which would beat the records of 44 and 51. `symdesign.py` tried eight layouts (two triangles with one or two axial charges, a pentagon with one or two, two squares, a square with two), 150 starts each: no positive solution [F: `results/symdesign.txt`]. The same solver finds the nine-charge three-triangle designs in 87 of 150 starts, so the solver itself works. In that file a best residual of 1e+09 means no start ended at a configuration with distinct, comparable charges at all. An earlier version of the moment routine was wrong at order 4 (it failed on the icosahedron); the results here are from the corrected routine.
 
+### 7. Twelve charges on an icosahedron: far from enough
+
+For positive charges the total is 2·m1 + n - 1, where m1 counts balance points of index 1 [I, from the degree identity used throughout]. So n = 11 needs m1 ≥ 46 and n = 12 needs m1 ≥ 56.
+
+Twelve equal charges at the vertices of an icosahedron make the centre flat to fifth order, so it counts 125 times. `sextic.py` adds lower-order terms invariant under a subgroup and hill-climbs on m1. Best over four subgroups (6 restarts of 400 steps each): 33 real balance points with m1 = 11 [F: `results/icosahedron_sextic.txt`]. Beating the bound of 121 needs 123. The climber is crude (Kintali's ten-charge sextic has 83 real points), so this shows the icosahedron is unpromising, not that it is impossible.
+
 ## Where the open ground is now
 
 [P] Kintali's later papers (dated 10 August 2026, shivakintali.github.io) change the picture for large n:
@@ -109,6 +115,7 @@ Together with the positive examples for n = 4 to 10, Maxwell's bound for real ch
     python3 sym_climb.py 0 200 out.json     # mirror-symmetric family, about 2 minutes
     python3 design5.py 5 3 120 2 0          # five charges, two negative, flat to third order; about 25 minutes
     python3 symdesign.py                    # symmetric positive designs, about 10 minutes
+    python3 sextic.py C5v 1 6 400           # icosahedron, about 12 minutes per subgroup
     python3 -I summary.py                   # rebuilds results/SUMMARY.txt from results/*.json.gz
 
 Needs numpy and scipy.
