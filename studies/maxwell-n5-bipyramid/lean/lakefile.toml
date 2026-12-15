@@ -1,0 +1,5 @@
+name = "maxwell-n5-bipyramid"
+defaultTargets = ["MaxwellN5Bipyramid"]
+
+[[lean_lib]]
+name = "MaxwellN5Bipyramid"
