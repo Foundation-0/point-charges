@@ -1,0 +1,9 @@
+name = "AtiyahSutcliffeH3"
+version = "0.1.0"
+defaultTargets = ["AtiyahSutcliffeH3"]
+
+[[lean_lib]]
+name = "AtiyahSutcliffeH3"
+
+[[lean_lib]]
+name = "CoreInit"
