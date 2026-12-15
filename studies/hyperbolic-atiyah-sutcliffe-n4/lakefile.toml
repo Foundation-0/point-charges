@@ -1,0 +1,6 @@
+name = "HypAtiyahSutcliffe"
+version = "0.1.0"
+defaultTargets = ["HypAtiyahSutcliffe"]
+
+[[lean_lib]]
+name = "HypAtiyahSutcliffe"
