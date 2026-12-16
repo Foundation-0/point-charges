@@ -182,3 +182,21 @@ Why three cusps in the charge image? In doubled angles the Hessian null line win
 The 2D results connect to the three-charge incentre work in [#26](https://github.com/Foundation-0/point-charges/pull/26)
 and the counting questions in [#3](https://github.com/Foundation-0/point-charges/issues/3) and
 [#5](https://github.com/Foundation-0/point-charges/issues/5), but nothing here changes those counts.
+
+## 7. Three minima on a convex pentagon, four on a convex heptagon
+
+The five-site example in §2 used an interior charge. What if every site has to be an exposed vertex? For **every $\alpha>0$** there is a strictly convex pentagon with positive charges and three nearby strict minima. Seven exposed sites suffice for four. The configurations can depend on the exponent.
+
+The useful freedom is the transverse motion. Keep reflection across the vertical axis, let $G=(U_\alpha-1)/\alpha$ for unit total charge and solve $G_y=0$ along $y=u x^2+O(x^4)$. At horizontal degeneracy $G_{yy}=\alpha$. The reduced fourth derivative is $G_{xxxx}-3G_{xxy}^2/\alpha$. With $u=1/2$ the first four moments of the vertical coordinate give a positive sextic on one vertical site and two reflected pairs. With $u=-1/2$ two further moments cancel the sextic and its transverse correction, giving a positive octic on one vertical site and three pairs. The lower even derivatives can then be varied independently.
+
+Keeping both reflections on the unit circle costs eight sites for the positive octic. The literal order-three Kac–Murdock–Szegő progression already fails the quartic condition. The interval moment construction survives. The [proof and moment rules](https://github.com/Foundation-0/math0/blob/e0c88edb4023df6e6920021ec6abca2d0471b6dc/studies/riesz-tao-braid-transcendence/FOLDS_AND_POLYGONS.md) distinguish the minimum for that construction from the unrestricted question. The four-site searches still give no universal exponent barrier.
+
+**What disappears at zero?** The logarithmic potential is harmonic off the sites, so no strict local minimum survives. For the raw potential the trace is $\alpha^2\sum q_i|p-a_i|^{-\alpha-2}$. Along the specified sextic perturbation with separation parameter $\epsilon=\alpha$, the larger eigenvalue is asymptotic to $\alpha^2$ at all three wells. On five and six sites the smaller eigenvalue has order $\alpha^5$ and the adjacent saddle heights above the wells have order $\alpha^7$. On the fixed eight-site rule the orders are $\alpha^6$ and $\alpha^8$. The rates depend on the perturbation path.
+
+The [rational verifier](https://github.com/Foundation-0/math0/blob/e0c88edb4023df6e6920021ec6abca2d0471b6dc/studies/riesz-tao-braid-transcendence/verify_folds_and_polygons.py) checks positive charges, strict convexity and 68 minimum boxes across 20 configurations at $\alpha\in\{1/2,1,2,4\}$. Switching those same rational data to the logarithmic kernel gives 20 certified saddle boxes near the origin.
+
+### Which fold arithmetic transfers?
+
+The equal-weight simplex interior onsets in §5 are transcendental. Keeping the exponent fixed and varying a rational relative charge changes the question. At $D=8,m=2$ the ratio $7/8$ gives a fold at $s=6$. At $D=4,m=2,s=4$ the cubic for the required charge has no root modulo seven. For fixed group sizes the rational fold exponents obtainable with rational weights form a locally finite set. The [finite Lean checks](https://github.com/Foundation-0/math0/blob/e0c88edb4023df6e6920021ec6abca2d0471b6dc/studies/riesz-tao-braid-transcendence/FoldArithmetic.lean) cover the denominator sieve and eight modular obstructions for equal weights. Gelfond–Schneider enters separately.
+
+For dimensions 3 through 24 the [certificate](https://github.com/Foundation-0/math0/blob/e0c88edb4023df6e6920021ec6abca2d0471b6dc/studies/riesz-tao-braid-transcendence/FOLDS_AND_POLYGONS_CERT.json) covers 594 face-ray types. There are 77 cross-polytope and 169 cube interior onsets. Each is an ordinary fold isolated in an interval of width $2^{-42}$ in $d=s/2$ excluding every reduced denominator through 10,000. The extra distance levels leave their transcendence unresolved.
