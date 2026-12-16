@@ -1,20 +1,12 @@
 # Future-back unlocks: Riesz potentials of positive charges on a simplex
 
-Source: B. Moran and D. Cordella, *Critical Points of Riesz Potentials of Positive Charges on a Simplex*,
+Sean Moran and Francesco Cordella, *A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex*,
 [arXiv:2612.22234](https://arxiv.org/abs/2612.22234), [doi:10.5281/zenodo.25067638](https://doi.org/10.5281/zenodo.25067638).
-Study thread: [Foundation-0/math0#134](https://github.com/Foundation-0/math0/issues/134).
+See [the study and exact checks](https://github.com/Foundation-0/math0/pull/134).
 
-This is a ledger, not a certificate. It records what reading the paper backwards from its open questions
-established, what it falsified and what it leaves open, so that each item can become a certificate or a Lean
-target here. The exact checks were run with a standalone rational-arithmetic verifier (no floating point in any
-exact step, three isolated replays bit-identical); that verifier is not yet in this repository, and porting it
-is the first item in the roadmap below. Labels:
+The [proofs](https://github.com/Foundation-0/math0/blob/2f45c66e8cc6906e65b18f8af6d4c9761106b6c3/studies/riesz-simplex-open-questions/RIESZ_CLASSIFICATION.md) and [rational boxes](https://github.com/Foundation-0/math0/blob/2f45c66e8cc6906e65b18f8af6d4c9761106b6c3/studies/riesz-simplex-open-questions/RIESZ_BOUNDARY.md) accompany this ledger. Exact results have an argument or an enclosure. Sampled counts leave open whether more roots exist.
 
-- **exact**: a rational or symbolic identity, or a rational-interval (Krawczyk) proof;
-- **sampled**: double-precision or 50-digit numerics, which give lower bounds and evidence only;
-- **open**: not settled.
-
-Notation follows the paper: $N$ charges $q_i>0$ at sites $a_i\in\mathbb{R}^D$,
+Through §4 we follow the paper with $N$ charges $q_i>0$ at sites $a_i\in\mathbb{R}^D$,
 $V_\alpha(p)=\sum_i q_i\|p-a_i\|^{-2\alpha}$, $d=\alpha+1$ and $r=\alpha/(\alpha+1)=1-1/d$. Here $\alpha=1/2$ is the
 $1/|x|$ potential and $\alpha=(D-2)/2$ is harmonic in $\mathbb{R}^D$. $M_2(N)$ is the largest number of strict planar
 minima that $N$ positive charges can have at a given $\alpha$.
@@ -49,7 +41,7 @@ $k=(4/9,9/4)$ the Cauchy–Schwarz excess is $-78125/472392$ and the Lemma 5.2 e
 strict concavity of $h=(-M'')^{-1/3}$ does not force $L''(0)+L''(1)>0$ at finite separation: $h(t)=\sqrt{1+99t}$ gives
 $-3453255742253219919/3076318723599668690$.
 
-## 2. Open Question 3: uniqueness fails as soon as $N>D+1$
+## 2. Open Question 3 and the first dependent case
 
 **Square and rhombus double wells, for every $\alpha>0$ and $h>0$ (exact).** Sites $(\pm1,0),(0,\pm h)$ with weights
 $(w,w,q,q)$. For small $0<y<h$ take
@@ -63,9 +55,7 @@ $q=14161/41472$, $(X,Y)=(25583,51650)/20111$. The minima are non-degenerate, so 
 independent changes of shape and weights. Q3's uniqueness does not extend to dependent sites.
 
 **Which fibre envelope carries the physics (exact).** On each affine fibre of the barycentric lift the paper's
-$\Phi(p,\lambda)=G(\lambda)^{1/r}/D(p,\lambda)$ is strictly log-concave. So the supremum over the fibre sits at a
-unique smooth interior Hölder-dual point $\Lambda(p)$, equals $\tfrac1\alpha\log V_\alpha(p)$ and has the inertia of the
-physical Hessian; the infimum is pushed to the fibre boundary, becomes a minimum over Carathéodory sub-simplices
+$\Phi(p,\lambda)=G(\lambda)^{1/r}/D(p,\lambda)$ is a strictly concave numerator divided by a positive affine denominator. Its maximum on the fibre is smooth and interior. At equilibrium the unrestricted Hölder optimiser lies on the prescribed fibre and the restricted maximum has the inertia of the physical Hessian. The **unrestricted** logarithmic envelope equals $\tfrac1\alpha\log V_\alpha(p)$. The infimum is pushed to the fibre boundary, becomes a minimum over Carathéodory sub-simplices
 and develops triangulation-switch creases and $|t|^r$ cusps. With weights $(1,4,1,4)$ on the unit-radius square the
 infimum already has two strict wells at $(-1/3,0)$ and $(0,-1/3)$, while full $F$ has fibre curvature $-32/3$ along
 $v=(-1,-1,1,1)$.
@@ -82,7 +72,7 @@ simplex case $N=D+1$ is unique.
 
 **Beyond $N-1$ minima.**
 
-- Triangle plus a small centre charge ($N=4$): three strict minima and six saddles, nine equilibria in all, for
+- Triangle plus a small centre charge ($N=4$): at least three strict minima, for
   every $\alpha>0$ (exact).
 - Tetrahedron plus centre ($N=5$ in $\mathbb{R}^3$): four strict minima at $\alpha=1,2$ (exact). The pattern
   $N=D+2\Rightarrow D+1$ minima for $\alpha>(D-2)/2$ is argued in general and checked for $D=2,3$.
@@ -111,11 +101,7 @@ gives $z_k^2=\Omega\bar\nu_k$, and Minkowski's $\sum\ell_k\nu_k=0$ gives $S_{\ma
 $$\partial_pS_{\mathrm{aniso}}(I)=0,\qquad\partial_{\bar p}S_{\mathrm{aniso}}(I)=-\frac{\Omega}{r_{\mathrm{in}}},\qquad
 \det DS_I=-\frac1{r_{\mathrm{in}}^2},\qquad Z_3(I)=-\frac{\Omega}{2r_{\mathrm{in}}}.$$
 
-The map is purely anti-conformal at $I$. As $\alpha\to0^+$ the caustic near $I$ is the incircle scaled by $r$,
-and the cusp cubic tends to $-\frac1{3r_{\mathrm{in}}}\mathrm{Re}(e^{-3i\psi}\Omega)$, a pure third harmonic. So **every
-non-degenerate triangle has exactly three ordinary ($A_3$) cusps for all sufficiently small $\alpha>0$**, at
-$\psi_m=\arg\Omega/3+\pi/6+m\pi/3$. The all-$\alpha$ statement for non-equilateral triangles is open; 40/40 scans
-across eight extreme triangles for $\alpha\in[0.01,19]$ found three (sampled).
+The map is purely anti-conformal at $I$. As $\alpha\to0^+$ the physical oval has leading radius $r\,r_{\mathrm{in}}$. The cusp cubic tends to $-\mathrm{Re}(e^{-3i\psi}\Omega)/(3r_{\mathrm{in}})$. Its zeros at $\psi_m=\arg\Omega/3+\pi/6+m\pi/3$ are simple and persist under small positive changes of exponent. The [global argument](#why-the-entire-oval-stays-regular) below extends this count to every positive exponent.
 
 ## 4. Higher dimensions
 
@@ -138,22 +124,59 @@ $P_3(y)=\tfrac53\sum y_i^3/u_i-|y|^2\sum y_i/u_i$. On the whole curve $u=(a,a,b,
 identically along two lines (exact), absorbing two companions into the origin. The nine "two-companion" records
 in the published `flat_boxes.json` all hug this wall; 50-digit refinement finds the third companion (smallest
 $|p|=6.039\times10^{-7}$), so 120/120 non-regular flat tetrahedra have three companions of index $+1$ (sampled, with
-rational-interval enclosures for the boxed roots). Parity explains the count: $\nabla P_3$ is an even map, an even
-map $S^2\to S^2$ has degree zero, so companion indices must sum to $+3$.
+rational-interval enclosures for the boxed roots). When the cubic gradient has no zeros on the sphere, normalising it gives an even
+map $S^2\to S^2$ of degree zero, so companion indices must sum to $+3$.
 
-**Regular 4-simplex: ten companions (exact).** In even dimension an even map can carry non-zero even degree. For
-$D=4$, $N=5$, $\alpha=1$, each of the ten edge-midpoint rays $p_{ij}=t_*(v_i+v_j)$ carries a non-degenerate companion at
-the real root of $9t^3-6t^2+13t-3=0$ (discriminant $-57375$, $t_*\in[31/125,249/1000]$), of Morse index 3 and
-topological index $-1$. The flat origin therefore has index $+6$, and $+6-10=-4=1-N$.
+## 5. What changed when we followed the critical curve?
 
-## 5. Next strikes
+### Three minima with all four sites on the hull
 
-| Target | Question | Kill gate |
+I had found at most two wells in 192 convex tests. In the distance convention $U_\alpha=\sum q_i|p-a_i|^{-\alpha}$, take $\alpha=12$, vertices $(1,0),(0,7),(-1,0),(0,-40)$ and charges $1,2263557000,1,197560550000000000000$ in that order. Two wells are reflected near $(\pm0.03,1.10)$ and the third is on the axis near $(0,-0.34)$.
+
+The [rational enclosures](https://github.com/Foundation-0/math0/blob/2f45c66e8cc6906e65b18f8af6d4c9761106b6c3/studies/riesz-simplex-open-questions/RIESZ_BOUNDARY.md) also give three strict minima at $\alpha_*=12484029160831/2^{40}\approx11.35415838$, the lowest certified example here. Prescribing the reflected pair determines the two effective pole weights linearly. A distant pole then supplies a finite force with very little curvature. All three boxes pass strict hull, Krawczyk and positive Hessian tests. Hence $M_2^{\rm convex}(4)\ge3$ at these exponents. The feasible set is open, so its infimum is strictly below $\alpha_*$. Its value and the Coulomb case are open.
+
+### Every face ray of a regular simplex
+
+Continue to use the distance exponent $\alpha$, with $s=\alpha+2$ and $n=D+1$. For equal charges $\lambda_i(C-2\lambda_i)^{s/2}$ is constant across vertices, where $C=1+\sum\lambda_i^2$. This function increases then decreases, so away from the centre there are two barycentric levels. If $m$ vertices have the higher level, write $\ell=n-m$ and $p=t\sum_{i\in I}v_i$ in the centred simplex, $0<t<1/m$. Each of $\binom nm$ rays has the same equation
+
+$$
+\left(\frac{D+2mt+m\ell t^2}{D-2\ell t+m\ell t^2}\right)^{s/2}
+=\frac{1+\ell t}{1-mt}.
+$$
+
+* Vertex rays have one ascending root for $2<s<D$, otherwise none.
+* For $2\le m<n/2$, let $\sigma_m$ be the minimum over $t$ of twice the log of the right side divided by the log of the base on the left. The thresholds increase strictly with $m$ and lie between 2 and $D$. Below the threshold there are no roots, at equality one fold, above it but below $D$ two roots in ascending then descending order. At and above $D$ one descending root remains.
+* For $m\ge n/2$, $m<n$, there is just one descending root when $s>D$ and none otherwise.
+
+The Morse indices are $\ell-1$ on an ascending crossing and $\ell$ on a descending one. A fold has zero degree. The centre is a minimum exactly for $s>D$. At equality the descending families remove just the terms $2\le m\le j=\lfloor D/2\rfloor$ from the degree budget $(-1)^D(1-n)$. Pascal's identity leaves $(-1)^{D+j}\binom Dj$ at the flat origin. In the plane the harmonic case uses the normalised logarithmic limit.
+
+**Correction in dimension four.** The ten companions on rays towards edge midpoints occur at $\alpha=D-2=2$, hence $s=4=D$. The earlier exponent one referred to squared distance. The unique real root of $9t^3-6t^2+13t-3=0$ gives ten Morse-index-three points, so $+6-10=-4$. At Coulomb $\alpha=1$, $s=3$, only five vertex companions surround the central maximum. The [ray proof](https://github.com/Foundation-0/math0/blob/2f45c66e8cc6906e65b18f8af6d4c9761106b6c3/studies/riesz-simplex-open-questions/RIESZ_CLASSIFICATION.md) derives the full count by counting sign changes of a polynomial derivative numerator.
+
+### Why the entire oval stays regular
+
+As in the ray calculation, $\alpha$ is the exponent of **distance**. Put $d=1+\alpha/2$, $w_i=a_i-p$, $R_i=|w_i|^2$ and $Z=\sum\lambda_i w_i/\bar w_i$. The equilibrium charges are $q_i=\kappa\lambda_iR_i^d$. Since the trace-one frame has eigenvalues $(1\pm|Z|)/2$,
+
+$$
+\frac{\det H}{(\alpha\kappa)^2}=(d-1)^2-d^2|Z|^2.
+$$
+
+What seemed special to the incentre is part of an orientation inequality on the whole open triangle. Interpolate $w_i/\bar w_i=Z+bw_i+c\bar w_i$. For twice-area $A$ and $J=\sum\lambda_iR_i$, Cramer's rule and the signed area of the three doubled directions give
+
+$$
+\frac{|b|^2}{|c|^2}=1-\frac{4A^2\lambda_1\lambda_2\lambda_3}{J^2}<1.
+$$
+
+Consequently $2Z\bar c$ dominates the remaining terms in $\partial_p|Z|^2=2Z\bar c+|Z|^2\bar b-c\bar Z^2$ wherever $0<|Z|<1$. The level $|Z|=(d-1)/d$ is regular. The modulus tends to one at the boundary. All its zeros are simple and orientation reversing. Compact sublevels flow into one another between any two positive levels below one, so two separate components near zero could never join in the connected triangle. There is **one smooth physical oval and no physical cusps**.
+
+Why three cusps in the charge image? In doubled angles the Hessian null line winds $-1$ and the tangent winds $+2$. The fourth derivative of the power mean along the kernel chord is strictly negative. With the transverse variable eliminated, the contact derivative is $F_{yyyy}-3F_{xyy}^2/F_{xx}<0$ for the log quotient $F$ in the [proof](https://github.com/Foundation-0/math0/blob/2f45c66e8cc6906e65b18f8af6d4c9761106b6c3/studies/riesz-simplex-open-questions/RIESZ_CLASSIFICATION.md). Each tangency therefore contributes $-1$, giving **three ordinary image cusps for every nondegenerate triangle and every positive exponent**. The deltoid describes a rescaled limit. The count holds at finite exponents.
+
+## 6. Further questions
+
+| Target | Question | Decisive test |
 |---|---|---|
 | Port the verifier | Add the rational verifier and certificate for §§1–4 under `studies/` | Three isolated replays bit-identical |
-| $M_2^{\mathrm{convex}}(4)$ | Are convex planar quadrilaterals capped at two strict minima? 192 targeted kite, rhombus and near-triangle tests reached two | A convex 4-gon with three strict minima |
-| Scalene caustics | Extend the equilateral cubic-remainder argument to every triangle and every $\alpha$, i.e. no physical cusps and exactly three charge-image cusps | An isolated extra zero of the null-direction cubic $\sum\lambda_i[3a_i/R_i-2(d+1)a_i^3/R_i^2]$ |
-| $k$-face companion law | Regular tetrahedron: no companions; regular 4-simplex: ten on edge rays. Is there a general-$D$ law for companions on $k$-face rays, with indices fixed by the parity $(-1)^D$? | A regular simplex whose companions sit off every face ray |
+| Convex four-site configurations | Is the infimum of exponents allowing three minima zero? | A family tending to zero or a uniform exclusion |
+| Regular simplices | Which companion counts survive loss of symmetry? | Resolve the splitting of the flat centre |
 | Lean 4, pure `Init` | The $(-1/3)$ sum of squares as a polynomial identity in $(r,m_1,z_2,z_3,s)$; the three separation rationals; the square double-well witness; $1-h^2=0$; the $D_{2d}$ zero-line identity; the 4D cubic enclosure; the $M_2(5)\ge5$ Krawczyk boxes | No `sorry`; axioms within `propext` and `Quot.sound` |
 
 The 2D results connect to the three-charge incentre work in [#26](https://github.com/Foundation-0/point-charges/pull/26)
