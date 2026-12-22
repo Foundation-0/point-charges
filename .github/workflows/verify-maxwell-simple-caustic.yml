@@ -1,0 +1,39 @@
+name: verify-maxwell-simple-caustic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/maxwell-three-charge-simple-caustic/**"
+      - ".github/workflows/verify-maxwell-simple-caustic.yml"
+  pull_request:
+    paths:
+      - "studies/maxwell-three-charge-simple-caustic/**"
+      - ".github/workflows/verify-maxwell-simple-caustic.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  simple-caustic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Three modes, identical stdout, eight negative controls
+        run: |
+          V=studies/maxwell-three-charge-simple-caustic/verify_maxwell_simple_caustic_and_3d.py
+          i=0
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            i=$((i+1))
+            python3 $flags $V > "/tmp/out$i.txt"
+          done
+          cmp /tmp/out1.txt /tmp/out2.txt
+          cmp /tmp/out1.txt /tmp/out3.txt
+          echo "eca17849a63c4c3fd4ed405bbbc4dc9128a21d9dd1d5c6c8d8e3e2a598c38f2d  /tmp/out1.txt" | sha256sum -c -
+          tail -n 1 /tmp/out1.txt | grep -q "8 tamper / negative controls rejected. PASS"

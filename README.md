@@ -59,10 +59,14 @@ non-degenerate equilibrium and that nothing exists outside the boxes.
 | `results/` | logs and summaries of those runs |
 | `tests/` | interval arithmetic soundness, numerical reproductions, negative controls |
 
-## Related study
+## Related studies
 
 The [split gauge study](studies/split_gauge/) certifies Riesz energies and tangent spectra of parity cubes on spheres,
 then tests non-uniform local coefficients in periodic frustration-free spin chains.
+
+The [three-charge simple-caustic study](studies/maxwell-three-charge-simple-caustic/) proves that three positive charges in the
+plane have at most 4 equilibria, via a disk whose charge image is a simple caustic with exactly three cusps. It also counts the
+equilibria of the regular tetrahedron with one variable strength (5, 1, 3) and of three five-charge bipyramids (24, 24, 18).
 
 ## Status
 
